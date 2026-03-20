@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memory</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>WELCOME 💛</h1>
+
+    <p>
+        Welcome to our memory. This is a special place where we can share and cherish our precious moments together.
+        Here, we relive our favorite memories, celebrate milestones, and create new ones. 
+        Whether it’s a random laugh, a deep conversation, or a moment we never want to forget… 
+        this is where it lives forever ✨
+    </p>
+
+    <h2>Countdown to Special Day ⏳</h2>
+    <p id="countdown"></p>
+
+    <div class="buttons">
+        <a href="index.html"><button>🏠 Home</button></a>
+        <a href="image.html"><button>📸 Images</button></a>
+        <a href="videos.html"><button>🎬 Videos</button></a>
+    </div>
+</div>
+
+<!-- Place script AT THE END -->
+<script>
+const targetDate = new Date("Nov 30, 2026 00:00:00").getTime();
+
+const countdown = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+    if (distance < 0) {
+        clearInterval(countdown);
+        document.getElementById("countdown").innerHTML = "🎉 It's the day!";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>

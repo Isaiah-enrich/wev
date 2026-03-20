@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Images</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- Image Modal -->
+<div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+<script>
+    const images = document.querySelectorAll(".gallery img");
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.querySelector(".close");
+
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            modal.style.display = "block";
+            modalImg.src = img.src;
+        });
+    });
+
+    closeBtn.onclick = () => {
+        modal.style.display = "none";
+    };
+
+    modal.onclick = () => {
+        modal.style.display = "none";
+    };
+</script>
+<body>
+    <div class="container">
+        <h1>OUR MEMORIES 📸</h1>
+
+        <p>Welcome to our image collection. Every picture here tells a story we never want to forget ✨</p>
+
+        <!-- Image Gallery -->
+        <div class="gallery">
+            <img src="assets/gallery/20260122_133100.jpg" alt="Memory 1">
+            <img src="assets/gallery/IMG-20260119-WA0023.jpg" alt="Memory 2">
+            <img src="assets/gallery/IMG-20260207-WA0049.jpg" alt="Memory 3">
+            <img src ="assets/gallery/IMG-20260305-WA0007.jpg" alt="Memory 4">
+            <img src="assets/gallery/IMG-20260305-WA0008.jpg" alt="Memory 5">
+            <img src="assets/gallery/IMG-20260305-WA0017.jpg" alt="Memory 6">
+            <img src="assets/gallery/IMG-20260305-WA0019.jpg" alt="Memory 7">
+            <img src="assets/gallery/IMG-20260305-WA0021.jpg" alt="Memory 8">
+        </div>
+
+        <div class="buttons">
+            <a href="memory.html"><button>⬅ Memory</button></a>
+            <a href="index.html"><button>🏠 Home</button></a>
+        </div>
+    </div>
+</body>
+</html>
